@@ -324,19 +324,7 @@ ServerTab:AddSwitch("Fast Gain", function(state)
         end
     end)
 end)
-ServerTab:AddSwitch("Hide Frames", function(state)
-    getgenv().hideFrames = state
-    task.spawn(function()
-        while getgenv().hideFrames do
-            for _, frame in pairs(game:GetService("CoreGui"):GetDescendants()) do
-                if frame:IsA("Frame") then
-                    frame.Visible = false
-                end
-            end
-            task.wait(0.1)
-        end
-    end)
-end)
+
 
 --================== Players Tab ==================--
 local PlayersTab = Window:AddTab("Players")
@@ -352,7 +340,20 @@ PlayersTab:AddSwitch("Set Walkspeed", function(state)
         end
     end)
 end)
-PlayersTab:AddTextBox("JumpPower", function(value)
+PlayersTab:AddTextServerTab:AddSwitch("Hide Gym Popups", function(state)
+    getgenv().hideGymPopups = state
+    task.spawn(function()
+        while getgenv().hideGymPopups do
+            for _, frame in pairs(game:GetService("CoreGui"):GetDescendants()) do
+                if frame:IsA("Frame") and frame.Name:match("Gain") then
+                    frame.Visible = false
+                end
+            end
+            task.wait(0.1)
+        end
+    end)
+end)
+Box("JumpPower", function(value)
     getgenv().jumpPower = math.clamp(tonumber(value) or 50, 0, 500)
     if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
         LocalPlayer.Character.Humanoid.JumpPower = getgenv().jumpPower
